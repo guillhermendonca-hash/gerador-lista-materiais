@@ -106,8 +106,14 @@ tbody tr.edited td.item{box-shadow:inset 3px 0 0 var(--amber)}
 .addbar button:hover{background:var(--petrol-soft)}
 .addbar .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);width:100%}
 
-body.rapido .only-padrao{display:none}
-body:not(.rapido) .only-rapido{display:none}
+body.string .only-micro{display:none}
+body:not(.pede-barr) .only-barr{display:none}
+body:not(.barr-sim) .only-barr-sim{display:none}
+.em-breve{display:none;border:1px dashed var(--line);border-radius:10px;padding:22px 20px;background:#fbfcfa}
+.em-breve h2{margin:0 0 6px;font-size:18px}
+.em-breve p{margin:0;color:var(--ink-soft)}
+body.string .em-breve{display:block}
+body.string main > :not(.em-breve), body.string #btn-csv, body.string #btn-imprimir, body.string #btn-limpar{display:none}
 .tipo-proj{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .foot-note{margin-top:26px;font-size:11.5px;color:var(--ink-soft);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
 .foot-note b{color:var(--ink)}
@@ -170,7 +176,7 @@ main, aside{min-width:0}
   <div class="brand">
     <div class="eyebrow" id="eyebrow">Ficha de obra · micro inversor</div>
     <h1>Lista de materiais mínimos</h1>
-    <div class="sub" id="subtitulo">Gera Kit Solar · Miscelâneas · Padrão de entrada — editável e com materiais avulsos</div>
+    <div class="sub" id="subtitulo">Microinversor · Kit Gerador + Miscelânea, sem limite de placas — editável e com materiais avulsos</div>
   </div>
   <div class="top-actions">
     <button class="btn ghost" id="btn-limpar">Limpar edições</button>
@@ -184,52 +190,31 @@ main, aside{min-width:0}
   <aside>
     <p class="panel-title">Dados da obra</p>
     <div class="field tipo-proj">
-      <label>Tipo de projeto</label>
+      <label>Tipo de inversor</label>
       <div class="seg grid2">
-        <label class="opt"><input type="radio" name="tipo" value="padrao" checked><span>Padrão</span></label>
-        <label class="opt"><input type="radio" name="tipo" value="rapido"><span>Projeto Rápido</span></label>
+        <label class="opt"><input type="radio" name="tipo" value="micro" checked><span>Microinversor</span></label>
+        <label class="opt"><input type="radio" name="tipo" value="string"><span>Inversor string</span></label>
       </div>
-      <p class="hint only-rapido" id="hint-rapido"></p>
+      <p class="hint only-micro" id="hint-tipo"></p>
     </div>
-    <div class="field only-rapido">
-      <label for="micro">Modelo do micro inversor</label>
+    <div class="field only-micro">
+      <label for="micro">Modelo do microinversor</label>
       <select id="micro"></select>
       <p class="hint" id="hint-micro"></p>
     </div>
-    <div class="field">
+    <div class="field only-micro">
       <label for="placas">Quantidade de placas <span style="color:var(--ink-soft);font-weight:400" id="lbl-wp"></span></label>
       <input id="placas" type="number" min="1" step="1" value="12">
     </div>
-    <div class="field">
+    <div class="field only-micro">
       <label>Ligação do cliente</label>
       <div class="seg grid2">
         <label class="opt"><input type="radio" name="lig" value="bifasico" checked><span>Bifásico</span></label>
         <label class="opt"><input type="radio" name="lig" value="trifasico"><span>Trifásico</span></label>
       </div>
-      <p class="hint only-padrao" id="hint-tri"></p>
+      <p class="hint" id="hint-tri"></p>
     </div>
-    <div class="field only-rapido">
-      <label for="disjMed">Disjuntor do padrão de entrada (medidor)</label>
-      <select id="disjMed"></select>
-      <p class="hint">Define a bitola do cabo medidor → Quadro do Sistema.</p>
-    </div>
-    <div class="field only-rapido">
-      <label>Vai trocar o disjuntor do medidor?</label>
-      <div class="seg grid2">
-        <label class="opt"><input type="radio" name="trocar" value="nao" checked><span>Não</span></label>
-        <label class="opt"><input type="radio" name="trocar" value="sim"><span>Sim</span></label>
-      </div>
-      <p class="hint">Sim: o disjuntor entra na Miscelânea. Não: fica nas sugestões, no fim da lista.</p>
-    </div>
-    <div class="field only-padrao">
-      <label>Instalação</label>
-      <div class="seg grid2">
-        <label class="opt"><input type="radio" name="inst" value="sobrepor" checked><span>Sobrepor</span></label>
-        <label class="opt"><input type="radio" name="inst" value="embutir"><span>Embutir</span></label>
-      </div>
-      <p class="hint">Embutir remove eletroduto, luvas e curvas.</p>
-    </div>
-    <div class="field only-padrao">
+    <div class="field only-micro">
       <label>Tipo de telhado</label>
       <div class="seg grid2">
         <label class="opt"><input type="radio" name="telh" value="metalico" checked><span>Metálico</span></label>
@@ -237,8 +222,9 @@ main, aside{min-width:0}
         <label class="opt"><input type="radio" name="telh" value="fibrocimento"><span>Fibrocimento</span></label>
         <label class="opt"><input type="radio" name="telh" value="laje"><span>Laje</span></label>
       </div>
+      <p class="hint">Telhados de tipos diferentes na mesma obra: escolha o principal e ajuste a estrutura na lista.</p>
     </div>
-    <div class="field only-padrao">
+    <div class="field only-micro">
       <label>Tipo de estrutura</label>
       <div class="seg grid3">
         <label class="opt"><input type="radio" name="estr" value="madeira" checked><span>Madeira</span></label>
@@ -247,26 +233,61 @@ main, aside{min-width:0}
       </div>
       <p class="hint" id="hint-estr"></p>
     </div>
-    <div class="field">
-      <label for="dist">Distância placas → <span class="only-padrao">quadro</span><span class="only-rapido">Quadro do Sistema</span> (m)</label>
+    <div class="field only-micro">
+      <label>Instalação</label>
+      <div class="seg grid2">
+        <label class="opt"><input type="radio" name="inst" value="sobrepor" checked><span>Sobrepor</span></label>
+        <label class="opt"><input type="radio" name="inst" value="embutir"><span>Embutir</span></label>
+      </div>
+      <p class="hint">Embutir tira o eletroduto cinza e os acessórios dele (luva, condulete, adaptador, tampa, abraçadeira).</p>
+    </div>
+    <div class="field only-micro">
+      <label for="dist">Distância Quadro do Sistema → placa mais distante (m)</label>
       <input id="dist" type="number" min="0" step="1" value="15">
-      <p class="hint only-padrao" id="hint-tronco"></p>
-      <p class="hint only-rapido">Entra no cabo 6 mm² 1kV, no cabo verde, no peveduto e no Seal Tubo.</p>
+      <p class="hint">Até a placa do fim do circuito, mesmo com placas em mais de um telhado. Entra no cabo 6 mm² 1kV, no cabo verde, no eletroduto, no peveduto e no Seal Tubo.</p>
     </div>
-    <div class="field">
-      <label for="dist2">Distância <span class="only-padrao">quadro</span><span class="only-rapido">Quadro do Sistema</span> → medidor (m)</label>
+    <div class="field only-micro">
+      <label for="dist2">Distância Quadro do Sistema → medidor (m)</label>
       <input id="dist2" type="number" min="0" step="1" value="10">
-      <p class="hint only-padrao">Metragem dos cabos do padrão de entrada.</p>
-      <p class="hint only-rapido">Entra no cabo do medidor (fases + neutro), no peveduto e no Seal Tubo.</p>
+      <p class="hint">Entra no cabo do medidor (fases + neutro), no peveduto e no Seal Tubo.</p>
     </div>
-    <div class="field only-rapido">
+    <div class="field only-micro">
       <label for="dist3">Distância Quadro do Sistema → aterramento (m)</label>
       <input id="dist3" type="number" min="0" step="1" value="5">
       <p class="hint" id="hint-dist3"></p>
     </div>
+    <div class="field only-micro">
+      <label for="disjMed">Disjuntor do padrão de entrada (medidor)</label>
+      <select id="disjMed"></select>
+      <p class="hint">Define a bitola do cabo medidor → Quadro do Sistema e o tamanho do disjuntor geral sugerido.</p>
+    </div>
+    <div class="field only-micro">
+      <label>Vai trocar o disjuntor do medidor?</label>
+      <div class="seg grid2">
+        <label class="opt"><input type="radio" name="trocar" value="nao" checked><span>Não</span></label>
+        <label class="opt"><input type="radio" name="trocar" value="sim"><span>Sim</span></label>
+      </div>
+      <p class="hint">Sim: o disjuntor entra na Miscelânea. Não: fica nas sugestões, no fim da lista.</p>
+    </div>
+    <div class="field only-micro only-barr">
+      <label>Vai ter barramento no Quadro do Sistema?</label>
+      <div class="seg grid2">
+        <label class="opt"><input type="radio" name="barramento" value="nao" checked><span>Não</span></label>
+        <label class="opt"><input type="radio" name="barramento" value="sim"><span>Sim</span></label>
+      </div>
+      <p class="hint" id="hint-barr"></p>
+    </div>
+    <div class="field only-micro only-barr only-barr-sim">
+      <label for="correnteBarr">Corrente do barramento (A)</label>
+      <input id="correnteBarr" type="number" min="0" step="1" value="">
+    </div>
   </aside>
 
   <main>
+    <div class="em-breve" id="em-breve">
+      <h2>Inversor string</h2>
+      <p>As regras da lista de materiais para inversor string ainda vão ser definidas pela engenharia. Por enquanto, use <b>Microinversor</b>.</p>
+    </div>
     <div class="readout" id="readout"></div>
     <div class="warn" id="warn"></div>
     <div class="hiddenbar" id="hiddenbar"></div>
@@ -295,19 +316,7 @@ main, aside{min-width:0}
       </div>
     </section>
 
-    <section class="block only-padrao" data-sec="pad">
-      <div class="block-head"><span class="num">03</span><h2 class="sec-nome"></h2><span class="count"></span></div>
-      <table><thead><tr><th>Item</th><th class="q">Qtd</th><th class="u">Un</th><th class="a"></th></tr></thead><tbody></tbody></table>
-      <div class="addbar">
-        <span class="lbl"></span>
-        <input type="text" class="add-name" list="catalogo" placeholder="Buscar na tabela ou digitar…">
-        <input type="number" class="add-qtd" value="1" min="0" step="1">
-        <input type="text" class="add-un" value="un">
-        <button class="add-btn">+ Adicionar</button>
-      </div>
-    </section>
-
-    <section class="block sugestoes only-rapido" data-sec="sug">
+    <section class="block sugestoes" data-sec="sug">
       <div class="block-head"><span class="num">+</span><h2 class="sec-nome"></h2><span class="count"></span></div>
       <p class="sug-nota">Itens fora da lista. Clique em <b>Adicionar</b> para levar um deles para o fim da Miscelânea.</p>
       <table><thead><tr><th>Item</th><th class="q">Qtd</th><th class="u">Un</th><th class="a"></th></tr></thead><tbody></tbody></table>
@@ -374,9 +383,11 @@ main, aside{min-width:0}
     // Modelos de micro do Projeto Rápido. Para incluir outro modelo, acrescente
     // uma entrada aqui; a interface lista todos e o cálculo usa o escolhido.
     // Todos usam o disjuntor 50A do sistema e o cabo 6 mm² 1kV por circuito.
+    // Os mesmos modelos servem à lista única de microinversor (tipo 'micro').
+    // fvMetrosPlaca: cabo FV 4 mm² por placa, cada cor — só na lista única (o Rápido usa RAPIDO_FV_METROS_PLACA).
     RAPIDO_MICROS: {
-      tsunees_2_5: { nome: 'Tsunees 2,5 kW', w: 2500, placasPorMicro: 6, microsPorCircuito: 3 },
-      hyxi_2000: { nome: 'Hyxi HYX-M2000-S (2 kW)', w: 2000, placasPorMicro: 4, microsPorCircuito: 4 }  // datasheet V1.0-2025: 2000 VA, 4 placas 400–670 W; o fabricante indica 3 por ramal 10 AWG — mantidos 4 por decisão da engenharia (6 mm² + 50A)
+      tsunees_2_5: { nome: 'Tsunees 2,5 kW', w: 2500, placasPorMicro: 6, microsPorCircuito: 3, fvMetrosPlaca: 6 },
+      hyxi_2000: { nome: 'Hyxi HYX-M2000-S (2 kW)', w: 2000, placasPorMicro: 4, microsPorCircuito: 4, fvMetrosPlaca: 4 }  // datasheet V1.0-2025: 2000 VA, 4 placas 400–670 W; o fabricante indica 3 por ramal 10 AWG — mantidos 4 por decisão da engenharia (6 mm² + 50A)
     },
     // Disjuntor do padrão de entrada (medidor) → cabo de cobre medidor→Quadro do Sistema.
     // Mesma coluna "cu" da tabela do padrão de entrada do tipo Padrão.
@@ -389,6 +400,35 @@ main, aside{min-width:0}
     ],
     RAPIDO_DISJ_MEDIDOR_PADRAO: '50A',
     RAPIDO_MICRO_PADRAO: 'tsunees_2_5',
+
+    /* ---------- Lista única de microinversor (tipo 'micro') — decisões de 26/11/2026 ----------
+       Sem limite de placas. Usa os modelos de RAPIDO_MICROS, a tabela RAPIDO_DISJ_MEDIDOR,
+       a folga, o arredondamento em múltiplo de 5, o peveduto, o Seal Tubo e as quantidades
+       fixas do Rápido (haste, cordoalha, grampo, BEP, placa de geração, saco de entulho). */
+    MICRO: {
+      CABOS_CIRC: 2,                // cabo 6 mm² 1kV: 2 cabos por circuito (Quadro do Sistema → placas)
+      AVISO_BI_KW: 15,              // ligação não é forçada; só avisa bifásico a partir desta potência CA
+      SELANTE_TELHADOS: ['metalico'], // selante PU só nesses telhados
+      // Quadro do Sistema: só existe o de 12 polos; mínimo de 2 e mais 1 a cada 12 polos que passarem
+      QUADRO_POLOS: 12,
+      QUADRO_MIN: 2,
+      POLOS_DISJ_SIST: 2,           // disjuntor 50A 2P de cada circuito
+      POLOS_DPS: 1,
+      POLOS_BLOCO: 2,
+      // Blocos de distribuição: 1 por fase. Acima de N placas o gerador pergunta se haverá barramento;
+      // com barramento, entra o barramento (com a corrente informada) e saem os blocos.
+      BARRAMENTO_ACIMA_PLACAS: 18,
+      // DPS: 1 por fase; o de 60kA entra acima de N micros
+      DPS_45KA_ATE_MICROS: 20,
+      DPS_45KA: 'DPS Clamper 175V 45kA',
+      DPS_60KA: 'DPS Clamper 175V 60kA',
+      // Terminal tubular 6 mm: base para 1 circuito + N por circuito a mais
+      TUBULAR_BASE: 40,
+      TUBULAR_P_CIRC_EXTRA: 20,
+      // Eletroduto cinza de PVC: barras de ELETRODUTO_COMPR m, mínimo ELETRODUTO_MIN, polegada pela NBR 5410
+      CONDULETE_P_ELETRODUTO: 1,    // premissa a confirmar (mantém 3 conduletes com 3 barras)
+      LUVA_P_ELETRODUTO: 2
+    },
 
     /* ---------- Eletroduto (NBR 5410) ---------- */
     OD_CABO_6MM: 6.5,           // Ø externo do cabo 6 mm² (mm) — ajuste conforme fabricante
@@ -720,12 +760,169 @@ main, aside{min-width:0}
     };
   }
 
+  /* =================== LISTA ÚNICA DE MICROINVERSOR (decisões de 26/11/2026) ===================
+     Junta o Padrão e o Rápido, sem limite de placas. Ids com prefixo m_. */
+  var ESTRUTURA_FV = {
+    metalico: [['m_est_minitrilho', 'Caixa de estrutura metálica mini trilho alto', 'caixa']],
+    colonial: [['m_est_caixa', 'Caixa de estrutura', 'caixa'], ['m_est_perfil', 'Perfil de estrutura', 'placa']],
+    fibrocimento: [['m_est_caixa', 'Caixa de estrutura', 'caixa'], ['m_est_perfil', 'Perfil de estrutura', 'placa']],
+    laje: [['m_laje_bloquete', 'Bloquete', 'placa'], ['m_laje_cantoneira', 'Cantoneira 2"', 'placa'], ['m_laje_perfil', 'Perfil de estrutura', 'placa']]
+  };
+
+  function calcularMicro(e, edicoes) {
+    var M = C.MICRO, F = C.RAPIDO_FIXOS;
+    var modelo = C.RAPIDO_MICROS[e.micro] || C.RAPIDO_MICROS[C.RAPIDO_MICRO_PADRAO];
+    var nPlacas = inteiro(e.placas);
+    var dist = numero(e.dist), dist2 = numero(e.dist2), dist3 = numero(e.dist3);
+    var inst = e.inst === 'embutir' ? 'embutir' : 'sobrepor';
+    var telh = ESTRUTURA_FV[e.telh] ? e.telh : 'metalico';
+    var estr = e.estr === 'metalica' || e.estr === 'laje' ? e.estr : 'madeira';
+    // A ligação é a escolhida pelo usuário (não é forçada); a interface só avisa
+    var ligacao = e.lig === 'trifasico' ? 'trifasico' : 'bifasico', tri = ligacao === 'trifasico';
+    var polar = tri ? '3P' : '2P', fases = tri ? 3 : 2;
+    var micros = teto(nPlacas / modelo.placasPorMicro);
+    var circuitos = teto(micros / modelo.microsPorCircuito);
+    var potCC = nPlacas * C.WP_PLACA / 1000, potCA = micros * modelo.w / 1000;
+    var dm = disjMedidor(e.disjMed), trocar = e.trocarDisj === 'sim';
+    var perguntaBarr = nPlacas > M.BARRAMENTO_ACIMA_PLACAS;
+    var temBarr = perguntaBarr && e.barramento === 'sim';
+    var correnteBarr = numero(e.correnteBarr);
+    var arred = function (x) { return tetoMult(x, C.RAPIDO_ARRED_M); };
+    var folgaPct = '+ ' + Math.round((C.RAPIDO_FOLGA_CABO - 1) * 100) + '%';
+    var aceitas = (edicoes && edicoes.aceitas) || [];
+
+    /* KIT GERADOR */
+    var kit = [];
+    kit.push(R('m_micro', 'Microinversor ' + modelo.nome, micros, 'un',
+      'até ' + modelo.placasPorMicro + ' placas por micro · até ' + modelo.microsPorCircuito + ' micros por circuito'));
+    kit.push(R('m_placa', 'Placa solar ' + C.WP_PLACA + ' W', nPlacas, 'un'));
+    ESTRUTURA_FV[telh].forEach(function (s) {
+      if (s[2] === 'caixa') kit.push(R(s[0], s[1], teto(nPlacas / C.PLACAS_P_CAIXA), 'cx', '1 a cada ' + C.PLACAS_P_CAIXA + ' placas'));
+      else kit.push(R(s[0], s[1], nPlacas, 'un', '1 por placa'));
+    });
+    if (estr === 'laje')
+      kit.push(R('m_sikadur', 'Sikadur', teto(nPlacas / C.SIKADUR_CADA), 'un', '1 a cada ' + C.SIKADUR_CADA + ' placas (estrutura laje)'));
+    var nMicro = efetiva(edicoes, 'm_micro', micros);
+    kit.push(R('m_suporte', 'Suporte para o micro', nMicro, 'un', '1 por micro · sugestão: metade de um minitrilho'));
+    kit.push(R('m_mc4', 'Par MC4 fêmea + macho — Stäubli', nPlacas * C.MC4_PARES_PLACA, 'par', C.MC4_PARES_PLACA + ' pares por placa · marca Stäubli'));
+    var fvM = modelo.fvMetrosPlaca, obsFv = fmt(fvM) + ' m por placa (' + modelo.nome + ')';
+    kit.push(R('m_fv_preto', 'Cabo fotovoltaico 4 mm² preto', teto(nPlacas * fvM - 1e-9), 'm', obsFv));
+    kit.push(R('m_fv_vermelho', 'Cabo fotovoltaico 4 mm² vermelho', teto(nPlacas * fvM - 1e-9), 'm', obsFv));
+    if (M.SELANTE_TELHADOS.indexOf(telh) >= 0)
+      kit.push(R('m_selante', 'Selante PU', teto(nPlacas / C.SELANTE_CADA), 'un', '1 a cada ' + C.SELANTE_CADA + ' placas · telhado metálico'));
+    kit.push(R('m_parafuso', 'Parafuso + porca (fixação do micro)', C.RAPIDO_PARAFUSO_P_MICRO * nMicro, 'un', C.RAPIDO_PARAFUSO_P_MICRO + ' por micro'));
+    kit.push(R('m_disj_sist', 'Disjuntor 50A 2P — sistema', circuitos, 'un', '1 por circuito · sempre 2P'));
+
+    /* MISCELÂNEA */
+    var mis = [], sug = [];
+    mis.push(R('m_haste', 'Haste de aterramento 5/8" 2,40 m', F.haste, 'un', 'padrão'));
+    mis.push(R('m_cord', 'Cabo de cobre nu 50 mm² (cordoalha)', F.cordoalha, 'm', 'padrão'));
+    mis.push(R('m_grampo', 'Grampo de terra GTDU 3/4"', F.grampo, 'un', 'padrão'));
+    mis.push(R('m_bep', 'Barramento BEP Neutro - 14 Bornes 80A', F.bep, 'un', 'padrão'));
+
+    // Quadro do Sistema: conta os polos com as quantidades finais (edições incluídas)
+    var nDisj = efetiva(edicoes, 'm_disj_sist', circuitos);
+    var nDps = efetiva(edicoes, 'm_dps', fases);
+    var nBloco = temBarr ? 0 : efetiva(edicoes, 'm_bloco', fases);
+    var geralNaLista = aceitas.indexOf('m_disj_geral') >= 0;
+    var nGeral = geralNaLista ? efetiva(edicoes, 'm_disj_geral', 1) : 0;
+    var polosGeral = nGeral * fases;
+    var polos = nDisj * M.POLOS_DISJ_SIST + nDps * M.POLOS_DPS + nBloco * M.POLOS_BLOCO + polosGeral;
+    var quadros = Math.max(M.QUADRO_MIN, teto(polos / M.QUADRO_POLOS));
+    var partes = [fmt(nDisj) + ' disj. 2P × ' + M.POLOS_DISJ_SIST, fmt(nDps) + ' DPS × ' + M.POLOS_DPS];
+    if (nBloco) partes.push(fmt(nBloco) + ' blocos × ' + M.POLOS_BLOCO);
+    if (polosGeral) partes.push('geral ' + polar);
+    mis.push(R('m_quadro', 'Quadro do Sistema ' + M.QUADRO_POLOS + ' polos ' + inst, quadros, 'un',
+      'polos: ' + partes.join(' + ') + ' = ' + fmt(polos) + ' · mínimo ' + M.QUADRO_MIN + ', +1 a cada ' + M.QUADRO_POLOS + ' polos'));
+    if (temBarr) {
+      mis.push(correnteBarr > 0
+        ? R('m_barramento', 'Barramento de distribuição ' + fmt(correnteBarr) + 'A', 1, 'un', 'no lugar dos blocos de distribuição')
+        : R('m_barramento', 'Barramento de distribuição (informe a corrente)', 1, 'un', 'no lugar dos blocos de distribuição · corrente não informada', true));
+    } else {
+      mis.push(R('m_bloco', 'Bloco de distribuição 80A', fases, 'un', '1 por fase (' + (tri ? 'trifásico: 3' : 'bifásico: 2') + ')'));
+    }
+    var dps60 = micros > M.DPS_45KA_ATE_MICROS;
+    mis.push(R('m_dps', dps60 ? M.DPS_60KA : M.DPS_45KA, fases, 'un', '1 por fase · ' +
+      (dps60 ? 'acima de ' + M.DPS_45KA_ATE_MICROS + ' micros: 60kA' : 'até ' + M.DPS_45KA_ATE_MICROS + ' micros: 45kA')));
+    var disjMed = R('m_disj_med', 'Disjuntor ' + dm.disj + ' ' + polar + ' — medidor', F.disjMedidor, 'un',
+      trocar ? 'troca do disjuntor do padrão de entrada' : 'padrão de entrada com ' + dm.disj + ' — adicione se for trocar');
+    (trocar ? mis : sug).push(disjMed);
+
+    // Eletroduto (sobrepor): barras pela distância, polegada pela NBR 5410 (2 cabos 1kV por circuito + 1 verde)
+    var somaDist = dist + dist2 + dist3, base = C.RAPIDO_PEVEDUTO_BASE;
+    var pev = somaDist <= base ? base : arred(base + (somaDist - base) * C.RAPIDO_PEVEDUTO_FATOR);
+    var itemPev = R('m_peveduto', 'Peveduto 3/4"', pev, 'm', somaDist <= base
+      ? 'padrão: ' + base + ' m (soma das distâncias ' + fmt(somaDist) + ' m)'
+      : base + ' m + ' + fmt(C.RAPIDO_PEVEDUTO_FATOR) + ' × ' + fmt(somaDist - base) + ' m acima de ' + base + ' m (soma das distâncias ' + fmt(somaDist) + ' m)');
+    if (inst === 'sobrepor') {
+      var nCabos = M.CABOS_CIRC * circuitos + 1;
+      var duto = dimensionarEletroduto(nCabos), pol = duto.pol;
+      var qE = Math.max(C.ELETRODUTO_MIN, teto(dist / C.ELETRODUTO_COMPR - 1e-9));
+      mis.push(R('m_eletroduto', 'Eletroduto cinza de PVC ' + pol, qE, 'un',
+        'barra de ' + C.ELETRODUTO_COMPR + ' m · mínimo ' + C.ELETRODUTO_MIN + ' ou Quadro do Sistema→placas ÷ ' + C.ELETRODUTO_COMPR + ' · ' +
+        nCabos + ' cabos 6 mm² (' + M.CABOS_CIRC + ' por circuito + verde) · ocupação ' + duto.ocup.toFixed(0) + '% (máx ' + (duto.tx * 100) + '%)'));
+      var nEletro = efetiva(edicoes, 'm_eletroduto', qE);
+      mis.push(R('m_luva', 'Luva p/ eletroduto cinza de PVC ' + pol, M.LUVA_P_ELETRODUTO * nEletro, 'un', M.LUVA_P_ELETRODUTO + ' por eletroduto'));
+      mis.push(itemPev);
+      var qC = M.CONDULETE_P_ELETRODUTO * nEletro;
+      mis.push(R('m_condulete', 'Condulete cinza de PVC ' + pol, qC, 'un', M.CONDULETE_P_ELETRODUTO + ' por eletroduto · premissa a confirmar', true));
+      var nCond = efetiva(edicoes, 'm_condulete', qC);
+      mis.push(R('m_adaptador', 'Adaptador p/ condulete cinza de PVC ' + pol, nCond, 'un', '1 por condulete'));
+      mis.push(R('m_tampa', 'Tampa p/ condulete cinza de PVC ' + pol, nCond, 'un', '1 por condulete'));
+      mis.push(R('m_abracadeira', 'Abraçadeira com cunha p/ eletroduto cinza de PVC ' + pol, C.RAPIDO_ABRACADEIRA_P_ELETRODUTO * nEletro, 'un',
+        C.RAPIDO_ABRACADEIRA_P_ELETRODUTO + ' por eletroduto'));
+    } else {
+      mis.push(itemPev);
+    }
+
+    // Cabos
+    var condMed = fases + 1;
+    mis.push(R('m_cabo_medidor', 'Cabo cobre ' + dm.cabo + ' — medidor → Quadro do Sistema', arred(dist2 * condMed * C.RAPIDO_FOLGA_CABO), 'm',
+      fmt(dist2) + ' m × ' + condMed + ' cabos (' + fases + ' fases + neutro) ' + folgaPct + ' · bitola do disjuntor ' + dm.disj));
+    var xCirc = circuitos > 1 ? ' × ' + circuitos + ' circuitos' : '';
+    mis.push(R('m_cabo_1kv', 'Cabo cobre 6 mm² 1kV — Quadro do Sistema → placas', arred(dist * M.CABOS_CIRC * circuitos * C.RAPIDO_FOLGA_CABO), 'm',
+      fmt(dist) + ' m × ' + M.CABOS_CIRC + ' cabos' + xCirc + ' ' + folgaPct));
+    var pernas = C.RAPIDO_PERNAS_ATERRAMENTO;
+    mis.push(R('m_cabo_verde', 'Cabo cobre 6 mm² 750V — verde', arred((pernas * dist3 + dist) * C.RAPIDO_FOLGA_CABO), 'm',
+      '(' + pernas + ' pernas × Quadro do Sistema→aterramento ' + fmt(dist3) + ' m + Quadro do Sistema→placas ' + fmt(dist) + ' m) ' + folgaPct));
+    mis.push(R('m_placa_ger', 'Placa de geração', F.placaGeracao, 'un', 'padrão'));
+    mis.push(R('m_seal', 'Seal Tubo (cabos no telhado)', arred(somaDist * C.RAPIDO_SEAL_FRACAO), 'm',
+      Math.round(C.RAPIDO_SEAL_FRACAO * 100) + '% da distância total (' + fmt(somaDist) + ' m)'));
+    var circExtra = Math.max(0, circuitos - 1);
+    mis.push(R('m_tubular', 'Terminal tubular 6 mm', M.TUBULAR_BASE + M.TUBULAR_P_CIRC_EXTRA * circExtra, 'un',
+      M.TUBULAR_BASE + ' + ' + M.TUBULAR_P_CIRC_EXTRA + ' por circuito a mais' + (circExtra ? ' (' + circExtra + ')' : '')));
+    mis.push(R('m_saco_entulho', 'Saco de entulho', F.sacoEntulho, 'un', 'por obra'));
+
+    /* SUGESTÕES — ficam fora da lista até o usuário adicionar */
+    sug.push(R('m_disj_geral', 'Disjuntor geral ' + dm.disj + ' ' + polar + ' — Quadro do Sistema', 1, 'un',
+      'mesmo tamanho do disjuntor do padrão de entrada (' + dm.disj + ')'));
+    sug.push(R('m_disj_cliente', 'Disjuntor 50A ' + polar + ' — quadro do cliente', F.disjCliente, 'un', 'adicione se o quadro do cliente precisar'));
+    sug = sug.filter(function (r) {
+      if (aceitas.indexOf(r.id) < 0) return true;
+      mis.push(Object.assign({}, r, { obs: 'sugestão adicionada', sugerido: true }));
+      return false;
+    });
+
+    return {
+      tipo: 'micro', nPlacas: nPlacas, nReq: nPlacas, micros: micros, circuitos: circuitos, potCC: potCC, potCA: potCA,
+      ligacao: ligacao, ligEsc: ligacao, forcaTri: false, micro: modelo, inst: inst, telh: telh, estr: estr,
+      dist: dist, dist2: dist2, dist3: dist3, disjMedidor: dm, trocarDisj: trocar,
+      perguntaBarramento: perguntaBarr, barramento: temBarr, correnteBarr: correnteBarr, quadros: quadros, polos: polos,
+      avisoBifasico: !tri && potCA >= M.AVISO_BI_KW,
+      secoes: { kit: kit, mis: mis, pad: [], sug: sug }
+    };
+  }
+
   /* =================== API =================== */
+  // 'micro' é a lista única (padrão da interface). 'padrao' e 'rapido' ficam como regras anteriores,
+  // com as fixtures delas; 'string' (inversor string) ainda não tem regras.
   GLM.calcular = function (entrada, edicoes) {
+    if (entrada.tipo === 'micro') return calcularMicro(entrada, edicoes);
     return entrada.tipo === 'rapido' ? calcularRapido(entrada, edicoes) : calcularPadrao(entrada);
   };
   // Nomes das seções por tipo de projeto (também usados no CSV)
   GLM.SECOES = {
+    micro: [{ key: 'kit', nome: 'Kit Gerador' }, { key: 'mis', nome: 'Miscelânea' }],
     padrao: [{ key: 'kit', nome: 'Kit Solar' }, { key: 'mis', nome: 'Miscelâneas' }, { key: 'pad', nome: 'Padrão de entrada' }],
     rapido: [{ key: 'kit', nome: 'Kit Gerador' }, { key: 'mis', nome: 'Miscelânea' }]
   };
@@ -744,7 +941,7 @@ main, aside{min-width:0}
    ===================================================================== */
 (function () {
   var C = GLM.config, fmt = GLM.util.fmt;
-  var CHAVE_STORAGE = 'lms_v3';
+  var CHAVE_STORAGE = 'lms_v4';  // v4: lista única de microinversor (tipos micro / string)
   // Versão publicada no claude.ai (empacotar.py --publicar): sem impressão, CSV pela capacidade "downloads"
   var PUBLICADO = !!window.GLM_PUBLICADO;
   var downloads = PUBLICADO && window.claude && window.claude.use
@@ -754,8 +951,8 @@ main, aside{min-width:0}
   var overrides = {};                       // { id: quantidade fixada }
   var extras = { kit: [], mis: [], pad: [] }; // materiais adicionados manualmente
   var hidden = [];                          // ids de itens automáticos removidos
-  var aceitas = [];                         // ids de sugestões levadas para a lista (Rápido)
-  var modo = 'padrao', store = {};          // edições separadas por tipo de projeto
+  var aceitas = [];                         // ids de sugestões levadas para a lista
+  var modo = 'micro', store = {};           // edições separadas por tipo de inversor
   var ultimo = null;                        // último cálculo + linhas mescladas
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -769,7 +966,7 @@ main, aside{min-width:0}
 
   /* ---------- persistência ---------- */
   // Dados da obra também são salvos: as edições só fazem sentido junto com eles
-  var CAMPOS = ['placas', 'dist', 'dist2', 'dist3', 'micro', 'disjMed'], RADIOS = ['lig', 'inst', 'telh', 'estr', 'trocar'];
+  var CAMPOS = ['placas', 'dist', 'dist2', 'dist3', 'micro', 'disjMed', 'correnteBarr'], RADIOS = ['lig', 'inst', 'telh', 'estr', 'trocar', 'barramento'];
   function lerFormulario() {
     var f = {};
     CAMPOS.forEach(function (id) { f[id] = val(id); });
@@ -793,7 +990,7 @@ main, aside{min-width:0}
   function carregar() {
     try {
       var s = JSON.parse(localStorage.getItem(CHAVE_STORAGE));
-      if (s) { store = s.store || {}; modo = s.modo === 'rapido' ? 'rapido' : 'padrao'; aplicarFormulario(s.form); }
+      if (s) { store = s.store || {}; modo = s.modo === 'string' ? 'string' : 'micro'; aplicarFormulario(s.form); }
     } catch (e) {}
     aplicarModo(modo);
     var r = $('input[name="tipo"][value="' + modo + '"]'); if (r) r.checked = true;
@@ -808,12 +1005,15 @@ main, aside{min-width:0}
   }
 
   /* ---------- entrada do formulário ---------- */
+  function tipoAtual() { return radio('tipo') === 'string' ? 'string' : 'micro'; }
   function lerEntrada() {
-    var tipo = radio('tipo') === 'rapido' ? 'rapido' : 'padrao';
-    var e = { tipo: tipo, placas: val('placas'), lig: radio('lig'), dist: val('dist'), dist2: val('dist2') };
-    if (tipo === 'rapido') { e.dist3 = val('dist3'); e.micro = val('micro'); e.disjMed = val('disjMed'); e.trocarDisj = radio('trocar'); }
-    else { e.inst = radio('inst'); e.telh = radio('telh'); e.estr = radio('estr'); }
-    return e;
+    return {
+      tipo: 'micro', micro: val('micro'), placas: val('placas'), lig: radio('lig'),
+      telh: radio('telh'), estr: radio('estr'), inst: radio('inst'),
+      dist: val('dist'), dist2: val('dist2'), dist3: val('dist3'),
+      disjMed: val('disjMed'), trocarDisj: radio('trocar'),
+      barramento: radio('barramento'), correnteBarr: val('correnteBarr')
+    };
   }
 
   /* ---------- mescla cálculo + edições + avulsos ---------- */
@@ -834,22 +1034,21 @@ main, aside{min-width:0}
 
   /* ---------- render ---------- */
   function render() {
-    var t = radio('tipo') === 'rapido' ? 'rapido' : 'padrao';
+    var t = tipoAtual();
     if (t !== modo) { store[modo] = estadoAtual(); aplicarModo(t); }
-    var rap = modo === 'rapido';
-    document.body.classList.toggle('rapido', rap);
-    document.getElementById('placas').max = rap ? C.RAPIDO_MAX_PLACAS : '';
-    $('#eyebrow').textContent = rap ? 'Ficha de obra · Projeto Rápido' : 'Ficha de obra · micro inversor';
-    var modeloNome = rap ? $('#micro').selectedOptions[0].textContent : '';
-    $('#subtitulo').textContent = rap
-      ? 'Até ' + C.RAPIDO_MAX_PLACAS + ' placas · micro ' + modeloNome + ' · Kit Gerador + Miscelânea — editável e com materiais avulsos'
-      : 'Gera Kit Solar · Miscelâneas · Padrão de entrada — editável e com materiais avulsos';
-
+    document.body.classList.toggle('string', modo === 'string');
+    if (modo === 'string') {
+      $('#eyebrow').textContent = 'Ficha de obra · inversor string';
+      $('#subtitulo').textContent = 'Regras do inversor string ainda não definidas';
+      ultimo = null; salvar(); return;
+    }
     var d = GLM.calcular(lerEntrada(), { overrides: overrides, hidden: hidden, aceitas: aceitas });
-    if (rap) $('#hint-micro').textContent = d.micro.placasPorMicro + ' placas por micro · até ' + d.micro.microsPorCircuito + ' micros por circuito (disjuntor 50A + cabo 6 mm² 1kV).';
-
-    var bi = $('input[name="lig"][value="bifasico"]'), tri = $('input[name="lig"][value="trifasico"]');
-    bi.disabled = d.forcaTri; if (d.forcaTri) tri.checked = true;
+    $('#eyebrow').textContent = 'Ficha de obra · microinversor';
+    $('#subtitulo').textContent = 'Microinversor ' + d.micro.nome + ' · Kit Gerador + Miscelânea, sem limite de placas — editável e com materiais avulsos';
+    $('#hint-micro').textContent = d.micro.placasPorMicro + ' placas por micro · até ' + d.micro.microsPorCircuito +
+      ' micros por circuito (disjuntor 50A 2P + cabo 6 mm² 1kV) · cabo FV ' + fmt(d.micro.fvMetrosPlaca) + ' m por placa.';
+    document.body.classList.toggle('pede-barr', d.perguntaBarramento);
+    document.body.classList.toggle('barr-sim', d.perguntaBarramento && radio('barramento') === 'sim');
 
     var ligTxt = d.ligacao === 'trifasico' ? 'Trifásico' : 'Bifásico';
     $('#readout').innerHTML =
@@ -857,25 +1056,22 @@ main, aside{min-width:0}
       cell('Micro inversores', d.micros, '') + cell('Circuitos', d.circuitos, '') + cell('Ligação', ligTxt, '');
 
     var avisos = [];
-    if (d.nPlacas === 0 && d.nReq === 0)
+    if (d.nPlacas === 0)
       avisos.push('<b>Informe a quantidade de placas.</b>&nbsp;Com 0 placas a lista mostra só os itens fixos.');
-    if (rap && d.nReq > C.RAPIDO_MAX_PLACAS)
-      avisos.push('<b>Projeto Rápido vai até ' + C.RAPIDO_MAX_PLACAS + ' placas.</b>&nbsp;Você informou ' + d.nReq +
-        '; a lista foi calculada com ' + C.RAPIDO_MAX_PLACAS + '. Para mais placas, use o tipo Padrão.');
-    if (d.forcaTri && d.ligEsc === 'bifasico') {
-      var motivo = d.micros >= C.TRI_MIN_MICROS ? d.micros + ' micros (≥ ' + C.TRI_MIN_MICROS + ')' : d.circuitos + ' circuitos (> ' + C.TRI_MAX_CIRC_BI + ')';
-      avisos.push('<b>Ligação ajustada para trifásico.</b>&nbsp;Motivo: ' + motivo + '. O cliente não pode ser bifásico nesta configuração.');
-    }
+    if (d.avisoBifasico)
+      avisos.push('<b>Sistema de ' + fmt(d.potCA) + ' kW em bifásico.</b>&nbsp;A partir de ' + fmt(C.MICRO.AVISO_BI_KW) +
+        ' kW confira com a engenharia se o cliente pode ficar bifásico. A lista usa a ligação escolhida.');
     if (d.potCA > C.LIMITE_MICROGERACAO_KW)
-      avisos.push('<b>Potência CA de ' + fmt(d.potCA) + ' kW passa de ' + C.LIMITE_MICROGERACAO_KW + ' kW (limite da microgeração).</b>&nbsp;' +
-        'A tabela do padrão de entrada vai só até ' + C.LIMITE_MICROGERACAO_KW + ' kW e os itens dessa seção usam a última linha. Confira com a engenharia.');
+      avisos.push('<b>Potência CA de ' + fmt(d.potCA) + ' kW passa de ' + C.LIMITE_MICROGERACAO_KW + ' kW (limite da microgeração).</b>&nbsp;Confira com a engenharia.');
+    if (d.barramento && !(d.correnteBarr > 0))
+      avisos.push('<b>Informe a corrente do barramento.</b>&nbsp;O barramento entra na lista marcado como a confirmar.');
     var warn = $('#warn');
     warn.innerHTML = avisos.map(function (a) { return '<div>' + a + '</div>'; }).join('');
     warn.classList.toggle('show', avisos.length > 0);
 
     // Conta só os itens removidos que existem na configuração atual
     var idsAtuais = {};
-    ['kit', 'mis', 'pad'].forEach(function (k) { d.secoes[k].forEach(function (r) { idsAtuais[r.id] = 1; }); });
+    ['kit', 'mis'].forEach(function (k) { d.secoes[k].forEach(function (r) { idsAtuais[r.id] = 1; }); });
     var nOcultos = hidden.filter(function (id) { return idsAtuais[id]; }).length;
     var hb = $('#hiddenbar');
     if (nOcultos) {
@@ -884,7 +1080,7 @@ main, aside{min-width:0}
     } else hb.classList.remove('show');
 
     var merged = {};
-    GLM.SECOES[modo].forEach(function (s, i) {
+    GLM.SECOES.micro.forEach(function (s) {
       merged[s.key] = mesclar(s.key, d.secoes[s.key]);
       var sec = $('section[data-sec="' + s.key + '"]');
       $('.sec-nome', sec).textContent = s.nome;
@@ -894,7 +1090,7 @@ main, aside{min-width:0}
     ultimo = { d: d, merged: merged };
     preencherSugestoes(d.secoes.sug);
 
-    $('#premissas').innerHTML = rap ? premissasRapido(d) : premissasPadrao();
+    $('#premissas').innerHTML = premissasMicro(d);
     salvar();
   }
 
@@ -937,31 +1133,27 @@ main, aside{min-width:0}
     }).join('');
   }
 
-  function premissasRapido(d) {
-    var m = d.micro, folga = Math.round((C.RAPIDO_FOLGA_CABO - 1) * 100) + '%', F = C.RAPIDO_FIXOS;
-    return '<b>Projeto Rápido — premissas e regras.</b> Até ' + C.RAPIDO_MAX_PLACAS + ' placas de ' + C.WP_PLACA + ' W · microinversor ' + m.nome +
-      ' · ' + m.placasPorMicro + ' placas/micro · até ' + m.microsPorCircuito + ' micros/circuito. ' +
-      'Estrutura metálica mini trilho alto 1 caixa a cada ' + C.PLACAS_P_CAIXA + ' placas · suporte 1 por micro · parafuso + porca ' + C.RAPIDO_PARAFUSO_P_MICRO +
-      ' por micro · MC4 Stäubli ' + C.MC4_PARES_PLACA + ' pares/placa · cabo FV 4 mm² ' + C.RAPIDO_FV_METROS_PLACA + ' m/placa (cada cor) · selante PU 1 a cada ' +
-      C.SELANTE_CADA + ' placas · disjuntor do sistema 50A-' + C.RAPIDO_DISJ_SISTEMA_POLOS + ', 1 por circuito. ' +
-      F.quadro + ' Quadros do Sistema 12 polos. Blocos de distribuição e DPS: 1 por fase. Eletroduto cinza de PVC e acessórios: luvas = 2 por eletroduto; abraçadeira com cunha = ' +
-      C.RAPIDO_ABRACADEIRA_P_ELETRODUTO + ' por eletroduto; adaptador e tampa = 1 por condulete (seguem a quantidade de eletrodutos/conduletes, inclusive se você editar). ' +
-      'Peveduto = ' + C.RAPIDO_PEVEDUTO_BASE + ' m; se a soma das três distâncias passar de ' + C.RAPIDO_PEVEDUTO_BASE + ' m, soma ' + fmt(C.RAPIDO_PEVEDUTO_FATOR) + ' m por metro a mais. ' +
-      'Cabo medidor → Quadro do Sistema = distância × (fases + neutro) + ' + folga + ', bitola pelo disjuntor do padrão de entrada; ' +
-      'cabo 6 mm² 1kV = Quadro do Sistema → placas × ' + C.RAPIDO_CABOS_CIRC + ' cabos por circuito + ' + folga + '; cabo verde = (' + C.RAPIDO_PERNAS_ATERRAMENTO +
-      ' pernas × Quadro do Sistema → aterramento + Quadro do Sistema → placas) + ' + folga + '; Seal Tubo = ' + Math.round(C.RAPIDO_SEAL_FRACAO * 100) +
-      '% da soma das três distâncias. Metragens por distância são arredondadas para cima no múltiplo de ' + C.RAPIDO_ARRED_M + ' m. ' +
-      F.sacoEntulho + ' sacos de entulho por obra. Disjuntor do medidor (se não for trocado) e disjuntor do quadro do cliente ficam nas sugestões: 2P no bifásico e 3P no trifásico. ' + legenda() +
-      ' As edições do Projeto Rápido ficam salvas separadas das do tipo Padrão.';
-  }
-  function premissasPadrao() {
-    return '<b>Premissas e regras.</b> Placa ' + C.WP_PLACA + ' Wp · micro ' + fmt(C.W_MICRO / 1000) + ' kW · ' + C.PLACAS_P_MICRO + ' placas/micro · ' +
-      C.MICROS_P_CIRC + ' micros/circuito · ' + C.MC4_PARES_PLACA + ' pares MC4/placa · ' + fmt(C.PADRAO_FV_METROS_PLACA) + ' m de cabo FV (cada cor)/placa (total arredondado para cima) · cabo tronco = distância + ' +
-      C.TRONCO_P_CIRC + ' m por circuito. Quadro 12 DIN PVC para blocos de distribuição e DPS. Cabos do padrão de entrada pela distância quadro→medidor. ' +
-      'Trifásico obrigatório a partir de ' + C.TRI_MIN_MICROS + ' micros ou mais de ' + C.TRI_MAX_CIRC_BI + ' circuitos. ' +
-      'Estrutura laje adiciona sikadur (1 a cada ' + C.SIKADUR_CADA +
-      ' placas). Barramento BEP sempre nas miscelâneas. Eletroduto (sobrepor): polegada calculada pela taxa de ocupação NBR 5410 (1 cabo 53%, 2 cabos 31%, 3+ cabos 40%) ' +
-      'para os condutores do tronco 6 mm² — F+N+T (bifásico) ou 3F+N+T (trifásico) por circuito. ' + legenda() +
+  function premissasMicro(d) {
+    var m = d.micro, M = C.MICRO, folga = Math.round((C.RAPIDO_FOLGA_CABO - 1) * 100) + '%', F = C.RAPIDO_FIXOS;
+    return '<b>Microinversor — premissas e regras (decisões de 26/11/2026).</b> Sem limite de placas · placa ' + C.WP_PLACA + ' W · ' + m.nome +
+      ': ' + m.placasPorMicro + ' placas/micro, até ' + m.microsPorCircuito + ' micros/circuito, cabo FV 4 mm² ' + fmt(m.fvMetrosPlaca) + ' m/placa (cada cor). ' +
+      'A ligação é a escolhida (aviso a partir de ' + fmt(M.AVISO_BI_KW) + ' kW em bifásico). Estrutura pelo tipo de telhado (mini trilho 1 caixa a cada ' + C.PLACAS_P_CAIXA +
+      ' placas; colonial e fibrocimento caixa + perfil; laje bloquete + cantoneira + perfil); estrutura laje soma sikadur (1 a cada ' + C.SIKADUR_CADA + ' placas). ' +
+      'Selante PU só em telhado metálico (1 a cada ' + C.SELANTE_CADA + ' placas). Suporte 1 por micro · parafuso + porca ' + C.RAPIDO_PARAFUSO_P_MICRO + ' por micro · MC4 Stäubli ' +
+      C.MC4_PARES_PLACA + ' pares/placa · disjuntor 50A 2P, 1 por circuito. ' +
+      'Quadro do Sistema de ' + M.QUADRO_POLOS + ' polos: mínimo ' + M.QUADRO_MIN + ', e mais 1 a cada ' + M.QUADRO_POLOS + ' polos (disjuntor 2P = ' + M.POLOS_DISJ_SIST +
+      ', DPS = ' + M.POLOS_DPS + ', bloco = ' + M.POLOS_BLOCO + ', disjuntor geral quando adicionado). Bloco de distribuição 80A, 1 por fase; acima de ' + M.BARRAMENTO_ACIMA_PLACAS +
+      ' placas, com barramento, entra o barramento no lugar dos blocos. DPS 1 por fase: 45kA até ' + M.DPS_45KA_ATE_MICROS + ' micros, 60kA acima. ' +
+      'Eletroduto cinza de PVC (sobrepor): barras de ' + C.ELETRODUTO_COMPR + ' m, mínimo ' + C.ELETRODUTO_MIN + ' ou Quadro do Sistema → placas ÷ ' + C.ELETRODUTO_COMPR +
+      ', polegada pela NBR 5410 (' + M.CABOS_CIRC + ' cabos por circuito + verde); ' + M.LUVA_P_ELETRODUTO + ' luvas e ' + C.RAPIDO_ABRACADEIRA_P_ELETRODUTO +
+      ' abraçadeiras por eletroduto, ' + M.CONDULETE_P_ELETRODUTO + ' condulete por eletroduto (a confirmar), adaptador e tampa 1 por condulete. ' +
+      'Peveduto = ' + C.RAPIDO_PEVEDUTO_BASE + ' m; acima de ' + C.RAPIDO_PEVEDUTO_BASE + ' m de soma das três distâncias, ' + fmt(C.RAPIDO_PEVEDUTO_FATOR) + ' m por metro a mais. ' +
+      'Cabo medidor → Quadro do Sistema = distância × (fases + neutro) + ' + folga + ', bitola pelo disjuntor do padrão de entrada; cabo 6 mm² 1kV = Quadro do Sistema → placa mais distante × ' +
+      M.CABOS_CIRC + ' cabos por circuito + ' + folga + '; cabo verde = (' + C.RAPIDO_PERNAS_ATERRAMENTO + ' pernas × Quadro do Sistema → aterramento + Quadro do Sistema → placas) + ' + folga +
+      '; Seal Tubo = ' + Math.round(C.RAPIDO_SEAL_FRACAO * 100) + '% da soma das três distâncias. Metragens por distância arredondadas para cima no múltiplo de ' + C.RAPIDO_ARRED_M + ' m. ' +
+      'Terminal tubular ' + M.TUBULAR_BASE + ' + ' + M.TUBULAR_P_CIRC_EXTRA + ' por circuito a mais. Aterramento (' + F.haste + ' hastes, ' + F.cordoalha + ' m de cordoalha, ' + F.grampo +
+      ' grampos) e ' + F.sacoEntulho + ' sacos de entulho fixos. Sugestões: disjuntor do medidor (se não for trocado), disjuntor geral do mesmo tamanho do disjuntor do padrão de entrada ' +
+      'e disjuntor do quadro do cliente. O padrão de entrada terá lista própria. ' + legenda() +
       ' Edite qualquer quantidade nos botões − / +; use ↺ para voltar ao valor calculado e × para remover um item. As edições ficam salvas neste navegador.';
   }
   function legenda() {
@@ -1014,22 +1206,22 @@ main, aside{min-width:0}
 
   /* ---------- CSV ---------- */
   function exportarCSV() {
+    if (!ultimo) return;
     var d = ultimo.d;
     var linhas = [['Seção', 'Item', 'Qtd', 'Un', 'Obs', 'Origem']];
-    GLM.SECOES[d.tipo].forEach(function (s) {
+    GLM.SECOES.micro.forEach(function (s) {
       ultimo.merged[s.key].forEach(function (r) {
         linhas.push([s.nome, r.item, numval(r.qtd), r.un, r.obs, r.kind === 'extra' ? 'avulso' : (r.edited ? 'editado' : 'automático')]);
       });
     });
-    var head = d.tipo === 'rapido'
-      ? '# Projeto Rápido - ' + d.nPlacas + ' placas | micro ' + d.micro.nome + ' | ' + fmt(d.potCA) + ' kW | ' + d.micros + ' micros | ' + d.circuitos + ' circuito(s) | ' +
-        d.ligacao + ' | disjuntor do medidor ' + d.disjMedidor.disj + (d.trocarDisj ? ' (trocar)' : ' (manter)') + ' | placas->Quadro do Sistema ' + d.dist + 'm | Quadro do Sistema->medidor ' + d.dist2 + 'm | Quadro do Sistema->aterramento ' + d.dist3 + 'm'
-      : '# Lista de materiais - ' + d.nPlacas + ' placas | ' + fmt(d.potCC) + ' kWp | ' + d.micros + ' micros | ' + d.circuitos + ' circuitos | ' + d.ligacao +
-        ' | telhado ' + d.telh + ' | estrutura ' + d.estr + ' | ' + d.inst + ' | placas->quadro ' + d.dist + 'm | quadro->medidor ' + d.dist2 + 'm';
+    var head = '# Microinversor - ' + d.nPlacas + ' placas | micro ' + d.micro.nome + ' | ' + fmt(d.potCC) + ' kWp | ' + fmt(d.potCA) + ' kW | ' + d.micros + ' micros | ' +
+      d.circuitos + ' circuito(s) | ' + d.ligacao + ' | telhado ' + d.telh + ' | estrutura ' + d.estr + ' | ' + d.inst + ' | disjuntor do medidor ' + d.disjMedidor.disj +
+      (d.trocarDisj ? ' (trocar)' : ' (manter)') + (d.barramento ? ' | barramento ' + (d.correnteBarr > 0 ? fmt(d.correnteBarr) + 'A' : 'sem corrente') : '') +
+      ' | Quadro do Sistema->placas ' + d.dist + 'm | Quadro do Sistema->medidor ' + d.dist2 + 'm | Quadro do Sistema->aterramento ' + d.dist3 + 'm';
     var csv = head + '\n' + linhas.map(function (l) {
       return l.map(function (c) { var s = String(c).replace(/"/g, '""'); return /[",;\n]/.test(s) ? '"' + s + '"' : s; }).join(';');
     }).join('\n');
-    var nome = (d.tipo === 'rapido' ? 'projeto-rapido-' : 'lista-materiais-') + d.nPlacas + 'placas.csv';
+    var nome = 'lista-microinversor-' + d.nPlacas + 'placas.csv';
     var conteudo = '\uFEFF' + csv;
     if (PUBLICADO) {
       // Na página publicada o download passa pela confirmação do próprio claude.ai
@@ -1095,10 +1287,10 @@ main, aside{min-width:0}
   }).join('');
   $('#hint-dist3').textContent = 'Entra no cabo 6 mm² verde (' + C.RAPIDO_PERNAS_ATERRAMENTO + ' pernas), no peveduto e no Seal Tubo.';
   $('#lbl-wp').textContent = '(' + C.WP_PLACA + ' Wp)';
-  $('#hint-rapido').textContent = 'Até ' + C.RAPIDO_MAX_PLACAS + ' placas · lista simplificada (Kit Gerador + Miscelânea).';
+  $('#hint-tipo').textContent = 'Lista única para qualquer quantidade de placas (Kit Gerador + Miscelânea + sugestões).';
   $('#hint-estr').textContent = 'Estrutura laje → sikadur (1 a cada ' + C.SIKADUR_CADA + ' placas).';
-  $('#hint-tronco').textContent = 'Cabo tronco (+' + C.TRONCO_P_CIRC + ' m por circuito) e eletrodutos.';
-  $('#hint-tri').textContent = 'A partir de ' + C.TRI_MIN_MICROS + ' micros ou mais de ' + C.TRI_MAX_CIRC_BI + ' circuitos o sistema passa a trifásico automaticamente.';
+  $('#hint-tri').textContent = 'A lista usa a ligação escolhida. A partir de ' + fmt(C.MICRO.AVISO_BI_KW) + ' kW em bifásico aparece um aviso.';
+  $('#hint-barr').textContent = 'Aparece acima de ' + C.MICRO.BARRAMENTO_ACIMA_PLACAS + ' placas. Sim: entra o barramento e saem os blocos de distribuição.';
   carregar();
   $$('aside input, aside select').forEach(function (el) { el.addEventListener('input', render); el.addEventListener('change', render); });
   render();
